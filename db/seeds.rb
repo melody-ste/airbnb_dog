@@ -1,9 +1,21 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+Dogsitter.destroy_all
+Dog.destroy_all
+Stroll.destroy_all
+City.destroy_all
+
+
+paris = City.create(city_name: "Paris")
+strasbourg = City.create(city_name: "Strasbourg")
+
+dog1 = Dog.create(name: "flocon", race:"caniche" , city: paris)
+dog2 = Dog.create(name: "Milo", race:"husky" , city: strasbourg)
+dog3 = Dog.create(name: "Nala", race:"chihuahua" , city: strasbourg)
+
+ds1 = Dogsitter.create(first_name: "Julie",last_name: "fuchs", city: strasbourg)
+ds2 = Dogsitter.create(first_name: "Bertrant",last_name: "Cormat", city: strasbourg)
+ds3 = Dogsitter.create(first_name: "Samara",last_name: "Koch", city: paris)
+
+Stroll.create(date: DateTime.now + 1.hour, dog: dog1, dogsitter: ds3)
+Stroll.create(date: DateTime.now + 2.hours, dog: dog2, dogsitter: ds1)
+Stroll.create(date: DateTime.now + 1.day, dog: dog3, dogsitter: ds1)
+
